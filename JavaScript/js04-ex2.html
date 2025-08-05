@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axios with HTML</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <h1>ตัวอย่างการใช้ Axios ใน HTML</h1>
+  <button onclick="fetchData()">ดึงข้อมูลผู้ใช้</button>
+  <button onclick="fetchDataphone()">ดึงข้อมูลรูปภาพ</button>
+  <ul id="user-list"></ul>
+
+  <div id="gallery">
+
+
+
+  </div>
+  
+
+  <script>
+    async function fetchDataphone() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '<p>กำลังโหลดรูปภาพ...</p>';
+
+      try {
+        const response = await axios.get('https://jsonplaceholder.typicode.com/photos?_limit=5');
+        const photos = response.data;
+
+        gallery.innerHTML = ''; // Clear previous content
+
+        photos.forEach(photo => {
+          const img = document.createElement('img');
+          img.src = photo.thumbnailUrl;
+          img.alt = photo.title;
+          img.style.width = '150px'; // Set a fixed width for the images
+          img.style.margin = '5px';
+          gallery.appendChild(img);
+        });
+
+      } catch (error) {
+        console.error('เกิดข้อผิดพลาดในการดึงข้อมูลรูปภาพ:', error.message);
+        gallery.innerHTML = '<p>ไม่สามารถโหลดรูปภาพได้ โปรดลองใหม่อีกครั้ง</p>';
+      }
+      
+    }
+
+
+    async function fetchData() {
+      const userList = document.getElementById('user-list');
+      userList.innerHTML = '<li>กำลังโหลดข้อมูล...</li>';
+
+      try {
+        
+        const response = await axios.get('https://jsonplaceholder.typicode.com/users');
+        const users = response.data;
+
+        
+        userList.innerHTML = '';
+     
+        users.forEach(user => {
+          const listItem = document.createElement('li');
+          listItem.textContent = user.name;
+          userList.appendChild(listItem);
+        });
+
+      } catch (error) {
+        console.error('เกิดข้อผิดพลาดในการดึงข้อมูล:', error.message);
+        userList.innerHTML = '<li>เกิดข้อผิดพลาดในการดึงข้อมูล</li>';
+      }
+    }
+  </script>
+
+</body>
+</html>
